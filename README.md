@@ -1,5 +1,6 @@
 # GeoColor AI: Physics-Guided SAR-to-Optical Colorization
 
+[![CI](https://github.com/Gedipudidarshani/GeoColor-AI-SAR-Colorization/actions/workflows/ci.yml/badge.svg)](https://github.com/Gedipudidarshani/GeoColor-AI-SAR-Colorization/actions/workflows/ci.yml)
 [![Status](https://img.shields.io/badge/status-research%20prototype-yellow.svg)](#️-limitations)
 [![PyTorch](https://img.shields.io/badge/framework-PyTorch%202.5-EE4C2C.svg)](https://pytorch.org/)
 [![Sentinel-1/2](https://img.shields.io/badge/data-Sentinel--1%20%2B%20Sentinel--2-1F6FEB.svg)](https://dataspace.copernicus.eu/)
@@ -81,7 +82,8 @@ computed against the co-registered Sentinel-2 image; *p* is a paired Wilcoxon si
 
 | | Finding |
 | :---: | :--- |
-| ✅ | The final model beats **Pix2Pix by 1.75 dB** PSNR and the **U-Net regressor by 0.18 dB** (p = 0.013), with the highest SSIM. |
+| ✅ | The final model beats **Pix2Pix by 1.75 dB** PSNR (tile-level p < 1e-10; wins on **8/8 test scenes**, scene-level 95% CI +1.06 to +1.93 dB). |
+| ⚠️ | The **0.18 dB gain over the U-Net regressor** (tile-level p = 0.013) is **not significant at the scene level** (8 independent scenes; mean +0.18 dB, bootstrap 95% CI −0.56 to +0.79 dB, wins on 5/8). The p = 0.013 belongs to this U-Net comparison, **not** to Pix2Pix. See [`results/significance.json`](results/significance.json). |
 | ✅ | The **physics prior works**: without it the despeckling stage shifts brightness (mean of ratio 1.348); with it the bias disappears (0.997). |
 | ✅ | **Dropping the GAN** is the single biggest improvement (+2.3 dB) on unseen scenes. |
 | ⚠️ | The final model is only **0.37 dB above predicting the average colour**. Colourizing *unseen* scenes from one radar channel is far from solved. |
@@ -89,6 +91,11 @@ computed against the co-registered Sentinel-2 image; *p* is a paired Wilcoxon si
 | ❌ | **Terrain conditioning did not transfer**: the label helped on the validation scenes but not on the test scenes (label-free inference scored 0.22 dB higher). |
 | ❌ | **MC-dropout uncertainty does not rank errors** (Spearman 0.005, AUSE 0.068), so it must not be presented as a "hallucination guardrail". |
 | ❌ | **SAR luminance fusion gives no fidelity gain**; at the old setting (α = 0.7) it costs 2.6 dB. |
+
+> **Why two levels of significance?** Tiles cut from one scene are spatially correlated, so the 600 tiles are not 600
+> independent samples. The paired Wilcoxon over tiles (reported in the table) is therefore optimistic; the independent
+> unit is the **scene** (8 in the test set). [`scripts/significance.py`](scripts/significance.py) reports both, and
+> `tests/test_results_evidence.py` re-derives every headline number from `results/per_image.csv`.
 
 > **Selection rule.** Every choice (checkpoint, final configuration, fusion strength, label vs. no label) was made on the
 > **validation** scenes. The test set was used only once, for the numbers above.
@@ -335,6 +342,7 @@ The tiles come from **SEN12MS** (Schmitt et al., 2019). Each `s1` file must have
 python splits.py                 # 1. scene-level split  -> splits.json (already committed)
 python run_all.py                # 2. train all 9 variants (~4 h on an MX550; resumes after interruptions)
 python evaluate.py               # 3. benchmark on 600 held-out test tiles -> results/metrics.json
+python scripts/significance.py   # 3b. tile- AND scene-level significance (CPU only, no weights needed) -> results/significance.json
 python timing.py                 # 4. inference cost -> results/timing.json
 python make_figures.py           # 5. figures, LaTeX tables and number macros -> paper/
 ```
@@ -497,3 +505,21 @@ The full bibliography is in [`paper/refs.bib`](paper/refs.bib).
 
 **Mentors:** Selvanayaki S · Dr. K. Micheal Mahesh · Kolli Amos Daniel
 **Institution:** Saveetha Engineering College, Chennai, India
+
+---
+
+## Verifying the claims without GPUs or weights
+
+```bash
+pip install -r requirements-dev.txt
+pytest tests            # split leakage, metric correctness, README numbers re-derived from results/
+python scripts/significance.py
+```
+
+| README claim | Checked by |
+| :--- | :--- |
+| No scene is shared between train / val / test | `tests/test_splits.py` |
+| 600 tiles per method; summary means equal the per-tile means | `tests/test_results_evidence.py` |
+| 14.33 dB final PSNR, +1.75 dB over Pix2Pix | `tests/test_results_evidence.py` |
+| p = 0.013 is the U-Net comparison; it is not significant at the scene level | `tests/test_results_evidence.py`, `results/significance.json` |
+

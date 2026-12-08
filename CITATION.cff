@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "GeoColor AI: Physics-Guided SAR-to-Optical Colorization"
+authors:
+  - family-names: "Gedipudi"
+    given-names: "Darshani"
+  # [FILL: co-authors as they appear in the paper]
+repository-code: "https://github.com/Gedipudidarshani/GeoColor-AI-SAR-Colorization"
+license: MIT
+# [FILL: paper title, venue, status (submitted / accepted / published), DOI or link]
+# Add a `preferred-citation:` block here only once the paper's status is confirmed.

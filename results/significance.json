@@ -1,0 +1,114 @@
+{
+  "metric": "psnr_db",
+  "main": "ours_r18_cond_noadv",
+  "n_tiles": 600,
+  "n_scenes": 8,
+  "seed": 0,
+  "comparisons": {
+    "pix2pix": {
+      "mean_diff_db": 1.74734,
+      "tile_level_wilcoxon_p": 1.32939e-61,
+      "scene_level_mean_diff_db": 1.52917,
+      "scene_level_bootstrap_ci95": [
+        1.06491,
+        1.92868
+      ],
+      "scenes_where_main_wins": 8,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 1.80431,
+        "ROIs1970_fall_114": 1.95597,
+        "ROIs1970_fall_115": 0.935441,
+        "ROIs1970_fall_13": 2.11754,
+        "ROIs1970_fall_133": 0.323192,
+        "ROIs1970_fall_27": 1.24938,
+        "ROIs1970_fall_52": 1.5104,
+        "ROIs1970_fall_72": 2.33715
+      },
+      "scene_level_ci_excludes_zero": true
+    },
+    "lee_pix2pix": {
+      "mean_diff_db": 1.69066,
+      "tile_level_wilcoxon_p": 2.57536e-59,
+      "scene_level_mean_diff_db": 1.46137,
+      "scene_level_bootstrap_ci95": [
+        0.777227,
+        2.15784
+      ],
+      "scenes_where_main_wins": 7,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 3.23247,
+        "ROIs1970_fall_114": 2.42531,
+        "ROIs1970_fall_115": -0.15947,
+        "ROIs1970_fall_13": 1.98336,
+        "ROIs1970_fall_133": 0.614395,
+        "ROIs1970_fall_27": 1.67471,
+        "ROIs1970_fall_52": 1.01272,
+        "ROIs1970_fall_72": 0.907497
+      },
+      "scene_level_ci_excludes_zero": true
+    },
+    "unet_l1": {
+      "mean_diff_db": 0.181939,
+      "tile_level_wilcoxon_p": 0.0129478,
+      "scene_level_mean_diff_db": 0.0784309,
+      "scene_level_bootstrap_ci95": [
+        -0.558077,
+        0.790175
+      ],
+      "scenes_where_main_wins": 5,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 0.227433,
+        "ROIs1970_fall_114": 0.0659091,
+        "ROIs1970_fall_115": -1.10266,
+        "ROIs1970_fall_13": 1.99558,
+        "ROIs1970_fall_133": -1.22698,
+        "ROIs1970_fall_27": -0.326115,
+        "ROIs1970_fall_52": 0.225117,
+        "ROIs1970_fall_72": 0.769162
+      },
+      "scene_level_ci_excludes_zero": false
+    },
+    "mean_color": {
+      "mean_diff_db": 0.366212,
+      "tile_level_wilcoxon_p": 1.53188e-06,
+      "scene_level_mean_diff_db": -0.0186059,
+      "scene_level_bootstrap_ci95": [
+        -1.10602,
+        0.899938
+      ],
+      "scenes_where_main_wins": 5,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 1.55332,
+        "ROIs1970_fall_114": 0.187223,
+        "ROIs1970_fall_115": -1.88325,
+        "ROIs1970_fall_13": 1.16063,
+        "ROIs1970_fall_133": -2.68539,
+        "ROIs1970_fall_27": -0.549063,
+        "ROIs1970_fall_52": 0.833487,
+        "ROIs1970_fall_72": 1.2342
+      },
+      "scene_level_ci_excludes_zero": false
+    },
+    "ours_noadv": {
+      "mean_diff_db": -0.14616,
+      "tile_level_wilcoxon_p": 0.00185765,
+      "scene_level_mean_diff_db": -0.382965,
+      "scene_level_bootstrap_ci95": [
+        -0.898675,
+        0.0883328
+      ],
+      "scenes_where_main_wins": 4,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 0.297457,
+        "ROIs1970_fall_114": 0.165939,
+        "ROIs1970_fall_115": -1.62302,
+        "ROIs1970_fall_13": 0.397748,
+        "ROIs1970_fall_133": -1.12431,
+        "ROIs1970_fall_27": -0.907599,
+        "ROIs1970_fall_52": -0.393715,
+        "ROIs1970_fall_72": 0.123784
+      },
+      "scene_level_ci_excludes_zero": false
+    }
+  }
+}

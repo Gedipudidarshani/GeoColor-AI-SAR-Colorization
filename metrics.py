@@ -31,6 +31,8 @@ def calculate_sam(pred, gt, eps=1e-8):
     g = gt.reshape(-1, gt.shape[-1]).astype(np.float64)
     denom = np.linalg.norm(p, axis=1) * np.linalg.norm(g, axis=1)
     valid = denom > eps
+    if not valid.any():          # every pixel is zero in one image: the angle is undefined
+        return float("nan")
     cos = np.clip((p[valid] * g[valid]).sum(1) / denom[valid], -1.0, 1.0)
     return float(np.degrees(np.arccos(cos)).mean())
 
