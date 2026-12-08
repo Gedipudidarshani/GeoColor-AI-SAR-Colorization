@@ -1,0 +1,114 @@
+{
+  "metric": "psnr_db",
+  "main": "ours_r18_cond_noadv",
+  "n_tiles": 600,
+  "n_scenes": 8,
+  "seed": 0,
+  "comparisons": {
+    "pix2pix": {
+      "mean_diff_db": 1.7473416139796631,
+      "tile_level_wilcoxon_p": 1.3293928607895464e-61,
+      "scene_level_mean_diff_db": 1.529173454334412,
+      "scene_level_bootstrap_ci95": [
+        1.0649059515724857,
+        1.9286809586306592
+      ],
+      "scenes_where_main_wins": 8,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 1.8043112082082189,
+        "ROIs1970_fall_114": 1.955972641960772,
+        "ROIs1970_fall_115": 0.9354408076351381,
+        "ROIs1970_fall_13": 2.1175404285736983,
+        "ROIs1970_fall_133": 0.3231917792461136,
+        "ROIs1970_fall_27": 1.2493776555409188,
+        "ROIs1970_fall_52": 1.5104009208329037,
+        "ROIs1970_fall_72": 2.337152192677532
+      },
+      "scene_level_ci_excludes_zero": true
+    },
+    "lee_pix2pix": {
+      "mean_diff_db": 1.690662777008586,
+      "tile_level_wilcoxon_p": 2.575360310962527e-59,
+      "scene_level_mean_diff_db": 1.4613748068950791,
+      "scene_level_bootstrap_ci95": [
+        0.7772270187927279,
+        2.1578442672224254
+      ],
+      "scenes_where_main_wins": 7,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 3.2324721939573404,
+        "ROIs1970_fall_114": 2.4253138900857736,
+        "ROIs1970_fall_115": -0.15946984945402867,
+        "ROIs1970_fall_13": 1.9833585982313175,
+        "ROIs1970_fall_133": 0.6143951990008334,
+        "ROIs1970_fall_27": 1.6747140862305117,
+        "ROIs1970_fall_52": 1.012717671414027,
+        "ROIs1970_fall_72": 0.9074966656948581
+      },
+      "scene_level_ci_excludes_zero": true
+    },
+    "unet_l1": {
+      "mean_diff_db": 0.18193903445149084,
+      "tile_level_wilcoxon_p": 0.012947776815763737,
+      "scene_level_mean_diff_db": 0.07843088911813642,
+      "scene_level_bootstrap_ci95": [
+        -0.5580769463744804,
+        0.790175429635312
+      ],
+      "scenes_where_main_wins": 5,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 0.22743304249077467,
+        "ROIs1970_fall_114": 0.06590906447340555,
+        "ROIs1970_fall_115": -1.102659011990949,
+        "ROIs1970_fall_13": 1.9955788800301337,
+        "ROIs1970_fall_133": -1.2269788408469284,
+        "ROIs1970_fall_27": -0.32611501477504296,
+        "ROIs1970_fall_52": 0.225117163369309,
+        "ROIs1970_fall_72": 0.7691618301943888
+      },
+      "scene_level_ci_excludes_zero": false
+    },
+    "mean_color": {
+      "mean_diff_db": 0.36621247033685567,
+      "tile_level_wilcoxon_p": 1.531876438627088e-06,
+      "scene_level_mean_diff_db": -0.018605862114130234,
+      "scene_level_bootstrap_ci95": [
+        -1.1060172131535344,
+        0.8999382517676849
+      ],
+      "scenes_where_main_wins": 5,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 1.553322961065662,
+        "ROIs1970_fall_114": 0.18722263784391954,
+        "ROIs1970_fall_115": -1.8832538722797634,
+        "ROIs1970_fall_13": 1.1606311349912017,
+        "ROIs1970_fall_133": -2.6853941222628266,
+        "ROIs1970_fall_27": -0.5490626332248254,
+        "ROIs1970_fall_52": 0.8334873514535767,
+        "ROIs1970_fall_72": 1.2341996455000133
+      },
+      "scene_level_ci_excludes_zero": false
+    },
+    "ours_noadv": {
+      "mean_diff_db": -0.146159677583859,
+      "tile_level_wilcoxon_p": 0.0018576531668700338,
+      "scene_level_mean_diff_db": -0.38296465869211915,
+      "scene_level_bootstrap_ci95": [
+        -0.8986752227788927,
+        0.08833284877832116
+      ],
+      "scenes_where_main_wins": 4,
+      "scene_diffs_db": {
+        "ROIs1970_fall_113": 0.29745720921235047,
+        "ROIs1970_fall_114": 0.16593874130525751,
+        "ROIs1970_fall_115": -1.6230153527671807,
+        "ROIs1970_fall_13": 0.3977480273414798,
+        "ROIs1970_fall_133": -1.1243147748141296,
+        "ROIs1970_fall_27": -0.9075994235785516,
+        "ROIs1970_fall_52": -0.3937152403593463,
+        "ROIs1970_fall_72": 0.12378354412316754
+      },
+      "scene_level_ci_excludes_zero": false
+    }
+  }
+}
