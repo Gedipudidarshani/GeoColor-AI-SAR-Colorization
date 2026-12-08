@@ -70,8 +70,7 @@ def _round(obj, nd=6):
 def main() -> int:
     df = pd.read_csv(ROOT / "results" / "per_image.csv")
     res = analyse(df)
-    (ROOT / "results" / "significance.json").write_text(json.dumps(_round(res), indent=2) + "
-")
+    (ROOT / "results" / "significance.json").write_text(json.dumps(_round(res), indent=2) + "\n")
     for b, r in res["comparisons"].items():
         flag = "significant" if r["scene_level_ci_excludes_zero"] else "NOT significant"
         print(f"{b:12s} d={r['mean_diff_db']:+.2f} dB | tile p={r['tile_level_wilcoxon_p']:.3g} | "
