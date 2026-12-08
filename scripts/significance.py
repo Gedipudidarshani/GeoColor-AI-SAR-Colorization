@@ -56,10 +56,22 @@ def analyse(per_image: pd.DataFrame, main: str = MAIN, baselines=BASELINES, seed
     return out
 
 
+def _round(obj, nd=6):
+    """Round floats so the committed JSON is identical across platforms (last-digit float noise)."""
+    if isinstance(obj, float):
+        return round(obj, nd)
+    if isinstance(obj, dict):
+        return {k: _round(v, nd) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_round(v, nd) for v in obj]
+    return obj
+
+
 def main() -> int:
     df = pd.read_csv(ROOT / "results" / "per_image.csv")
     res = analyse(df)
-    (ROOT / "results" / "significance.json").write_text(json.dumps(res, indent=2))
+    (ROOT / "results" / "significance.json").write_text(json.dumps(_round(res), indent=2) + "
+")
     for b, r in res["comparisons"].items():
         flag = "significant" if r["scene_level_ci_excludes_zero"] else "NOT significant"
         print(f"{b:12s} d={r['mean_diff_db']:+.2f} dB | tile p={r['tile_level_wilcoxon_p']:.3g} | "
