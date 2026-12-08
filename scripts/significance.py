@@ -56,14 +56,14 @@ def analyse(per_image: pd.DataFrame, main: str = MAIN, baselines=BASELINES, seed
     return out
 
 
-def _round(obj, nd=6):
-    """Round floats so the committed JSON is identical across platforms (last-digit float noise)."""
+def _round(obj, sig=6):
+    """Round to significant figures (decimals would zero tiny p-values) for cross-platform-stable JSON."""
     if isinstance(obj, float):
-        return round(obj, nd)
+        return float(f"{obj:.{sig}g}")
     if isinstance(obj, dict):
-        return {k: _round(v, nd) for k, v in obj.items()}
+        return {k: _round(v, sig) for k, v in obj.items()}
     if isinstance(obj, (list, tuple)):
-        return [_round(v, nd) for v in obj]
+        return [_round(v, sig) for v in obj]
     return obj
 
 

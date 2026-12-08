@@ -64,4 +64,4 @@ def test_scene_parser():
 def test_committed_significance_file_is_current():
     committed = json.loads((ROOT / "results" / "significance.json").read_text())
     assert committed["comparisons"]["unet_l1"]["tile_level_wilcoxon_p"] == pytest.approx(
-        SIG["comparisons"]["unet_l1"]["tile_level_wilcoxon_p"])
+        SIG["comparisons"]["unet_l1"]["tile_level_wilcoxon_p"], rel=1e-5)
