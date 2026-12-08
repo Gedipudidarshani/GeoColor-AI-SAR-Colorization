@@ -57,6 +57,16 @@ Generic image-to-image translation models (Pix2Pix, CycleGAN) are a poor fit for
 
 ---
 
+## 🖼️ Dashboard in action
+
+The real Streamlit dashboard (`streamlit run app.py`) running the final model (`ours_r18_cond_noadv`) on two tiles from the **held-out test scenes**. Panels: raw SAR, despeckled reflectivity, colorized RGB, and Monte-Carlo-dropout uncertainty.
+
+| Agricultural tile (ROIs1970_fall_113) | Barren / water tile (ROIs1970_fall_114) |
+|---|---|
+| ![agri](docs/img/dashboard-agri.png) | ![barren](docs/img/dashboard-barrenland.png) |
+
+**Read these honestly.** The colours are a learned estimate, not a measurement. In the benchmark below the final model is only 0.37 dB above simply predicting the average colour, and the uncertainty map does not reliably rank errors (Spearman 0.005). The screenshots show the interface and the pipeline, not a claim of photo-realism.
+
 ## 🏆 Results at a Glance
 
 Results on **600 test tiles from 8 scenes never used in training** (150 per terrain class). PSNR, SSIM, SAM and GMSD are
