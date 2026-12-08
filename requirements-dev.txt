@@ -4,4 +4,4 @@ scipy>=1.11
 scikit-image>=0.21
 opencv-python-headless>=4.8
 pytest>=8
-ruff>=0.5
+ruff==0.8.0

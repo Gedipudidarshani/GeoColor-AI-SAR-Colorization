@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from significance import analyse, scene_of  # noqa: E402
+from significance import analyse, scene_of
 
 PER = pd.read_csv(ROOT / "results" / "per_image.csv")
 METRICS = json.loads((ROOT / "results" / "metrics.json").read_text())
